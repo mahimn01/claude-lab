@@ -4,11 +4,13 @@
 [![GitHub stars](https://img.shields.io/github/stars/mahimn01/claude-lab?style=flat)](https://github.com/mahimn01/claude-lab/stargazers)
 [![Last commit](https://img.shields.io/github/last-commit/mahimn01/claude-lab)](https://github.com/mahimn01/claude-lab/commits/main)
 
-**Run [Claude Code](https://docs.claude.com/en/docs/claude-code) with settings tuned to use fewer tokens, without touching your normal `claude` setup.**
+**This project has moved into [Alnair](https://github.com/mahimn01/alnair), which has a newer version of the launcher and also checks answers against their sources. Use that one instead. The [parallel runner](parallel/), the [benchmarks](benchmarks/) and the [git hooks](hooks/) stayed here.**
+
+claude-lab runs [Claude Code](https://docs.claude.com/en/docs/claude-code) with a smaller context, a cheaper lead model and a token-usage scanner, without touching your normal `claude` setup. It was meant to cost less than plain Claude Code. In my [tests](#measured-results) it did not: small tasks cost the same, and larger ones about three times as much.
 
 Why you might want it:
 
-- **Smaller, cheaper by default.** A 300k context cap, Sonnet as the lead model with Opus kept for financial or security-sensitive reviews and the reasoner agent, capped tool output, and fewer idle tools in the prompt.
+- **Smaller by default.** A 300k context cap, Sonnet as the lead model with Opus kept for financial or security-sensitive reviews and the reasoner agent, capped tool output, and fewer idle tools in the prompt.
 - **See where your tokens go.** A status line shows context size and prompt-cache time left; `lab-usage-scan` reads your own transcripts and shows which tools and models use the most.
 - **Opt-in and reversible.** It is a thin launcher. It does not patch Claude Code and does not edit your Claude settings. Plain `claude` keeps working exactly as before; only sessions started with `claude-lab` get the tuned setup.
 
@@ -52,7 +54,7 @@ $ claude-lab route "fix the failing test in totals.py"
 {"model":"claude-sonnet-5-5","effort":"medium","reason":"default route","financial":false,"hard":false}
 ```
 
-> Honest note: the savings below come from how the settings work (smaller context, cheaper default model,
+> Honest note: the savings below are what the settings should bring, from how they work (smaller context, cheaper default model,
 > fewer idle tools, less tool output). They are reasoned, and each one is a setting you can read in
 > `bin/lab.py`. A small measured comparison is in [Measured results](#measured-results) further down, with its
 > limits stated; it does not show the lab being cheaper on larger tasks. To measure on your own work, use
@@ -267,7 +269,7 @@ Reproduce:
 
 - Needs a recent Claude Code. Settings keys the lab writes may be ignored by older versions.
 - The model ids are pinned and will go stale. Override them with the environment variables above.
-- The savings are not measured here. Hidden tools and a lower effort level can also make Claude less capable
+- My [tests](#measured-results) showed no savings. Hidden tools and a lower effort level can also make Claude less capable
   on tasks that need them; use `--full-tools` or `--model opus` when that happens.
 - The status line's "cache time left" is an estimate from transcript timestamps.
 - bili is experimental and off by default; read [docs/bili.md](docs/bili.md).
